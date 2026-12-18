@@ -2,12 +2,63 @@
 <title>Employee Management System</title><link rel="stylesheet" href="/style.css">
 <header><strong>Employee Management System</strong><span id="who"></span><button hidden id="logout">Sign out</button></header>
 <section id="auth" hidden>
-<form id="login"><h2 id="title">Manager login</h2><label>Work email<input name="username" type="email" maxlength="150" required></label>
-<label>Password<input type="password" name="password" minlength="8" maxlength="72" required placeholder="At least 8 characters"></label>
-<button class="primary" id="enter">Sign in</button><button type="button" id="toggle">Create a manager account</button><output></output></form></section>
+<aside>
+<div class="eyebrow">MANAGER PORTAL</div>
+<h1>Your team,<br>in one place<span>.</span></h1>
+<p>Find employees, update profiles and track availability across departments.</p>
+<svg viewBox="0 0 540 334" aria-hidden="true">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#fff" opacity=".5"/></pattern>
+<g id="spark"><path d="M0-23Q2-2 20 0Q2 2 0 23Q-2 2-20 0Q-2-2 0-23" fill="#ffcf69"/></g>
+</defs>
+<circle cx="267" cy="226" r="204" fill="#8175ff"/>
+<circle cx="267" cy="226" r="220" fill="none" stroke="#adaaff" stroke-dasharray="4 8"/>
+<path fill="url(#dots)" d="M15 158h97v89H15zM389 44h84v74h-84z"/>
+<use href="#spark" x="91" y="76"/><use href="#spark" x="490" y="178"/>
+<g transform="translate(348,19) rotate(9)">
+<rect width="71" height="52" rx="17" fill="#fff"/><path d="M17 45v19l20-18" fill="white"/>
+<path d="m22 25 9 9 18-18" fill="none" stroke="#5547dc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="#171739">
+<path d="M183 173Q163 149 187 112Q170 51 232 52Q254 23 293 52Q340 56 323 111Q349 161 315 187Z"/>
+<path fill="#ff926f" d="M138 297L163 184Q173 148 227 143H275Q320 145 337 189L369 296Z"/>
+<path fill="#b45d43" d="M232 117L227 149Q253 187 276 146L268 106Z"/>
+<path fill="#e59067" d="M211 87Q244 88 260 58Q268 86 293 90L288 114Q276 146 246 139Q213 134 211 87"/>
+<circle cx="237" cy="99" r="3"/><circle cx="275" cy="99" r="3"/>
+<path d="M248 118q9 8 18-1" stroke="white" stroke-width="4" fill="none"/>
+<path d="M226 140L252 162L233 183L212 148ZM276 140L252 162L274 183L289 147Z" fill="#fff4db"/>
+<circle cx="124" cy="157" r="57"/><circle cx="79" cy="124" r="29"/>
+<path fill="#ffca60" d="M19 325L36 235Q45 200 105 195Q161 182 184 231L224 324Z"/>
+<path fill="#8e4639" d="M100 167V202Q123 231 144 201L141 169Z"/>
+<path fill="#b9684c" d="M100 150Q121 154 144 117L171 146Q178 191 144 196Q107 193 100 150"/>
+<circle cx="98" cy="158" r="11" fill="#b9684c"/>
+<circle cx="130" cy="155" r="3"/><circle cx="161" cy="155" r="3"/>
+<path d="M137 174q8 8 17-1" stroke="white" stroke-width="3" fill="none"/>
+<circle cx="99" cy="168" r="6" fill="#fff"/>
+<path d="M91 245L113 288L173 294" fill="none" stroke="#dc9133" stroke-width="3"/>
+<path fill="#55d5ba" d="M328 324L355 230Q364 191 412 189Q489 182 500 246L521 324Z"/>
+<path fill="#e08761" d="M386 166L382 201Q413 229 431 197L421 154Z"/>
+<path fill="#ffb989" d="M367 128Q350 183 389 190Q428 191 433 134L393 107Z"/>
+<path d="M362 135Q344 107 380 101Q393 78 422 98Q468 93 437 163L421 170L410 130Q381 142 362 135"/>
+<circle cx="424" cy="152" r="10" fill="#ffb989"/>
+<path d="M365 166Q386 181 413 159Q415 194 385 194Q364 192 365 166"/>
+<g stroke="#171739" stroke-width="3" fill="none"><circle cx="371" cy="150" r="11"/><circle cx="400" cy="150" r="11"/><path d="M382 149h7m22 0h12"/></g>
+<path d="M455 236L431 291L360 298" fill="none" stroke="#199d8f" stroke-width="3"/>
+<path d="M0 309H540V334H0Z" fill="#efebff"/>
+<rect x="147" y="301" width="238" height="12" rx="6"/>
+<path d="M163 216Q160 204 172 204H361Q373 204 370 216L351 304H182Z" fill="#332e66"/>
+<circle cx="267" cy="256" r="13" fill="#bfb9ff"/>
+</g></svg></aside>
+<form id="login">
+<h2 id="title">Welcome back</h2><p id="subtitle">Sign in to manage your employee directory.</p>
+<label>Work email<input name="username" type="email" autocomplete="username" placeholder="name@company.com" maxlength="150" required></label>
+<label for="password">Password</label><div class="password"><input id="password" type="password" autocomplete="current-password" name="password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" id="show" aria-pressed="false">Show</button></div>
+<output aria-live="polite"></output>
+<button class="primary" id="enter">Sign in</button>
+<div class="switch"><span id="prompt">New here?</span> <button type="button" id="toggle">Create account</button></div></form></section>
+<div role="status" id="toast" hidden></div>
 <main hidden><div class="bar"><h2>Employee directory</h2><button class="primary" id="add">＋ Add employee</button></div>
-<div id="stats"></div><article><div class="bar"><input type="search" id="q" placeholder="Search name, role or email" aria-label="Search employees"><select id="dept" aria-label="Department"></select><select id="filter" aria-label="Status"><option value="">All statuses</option><option>Active</option><option>On leave</option><option>Inactive</option></select></div>
-<div style="overflow:auto"><table><thead><tr><th>Employee<th>Job title<th>Department<th>Status<th>Actions</thead><tbody></tbody></table></div><p id="count"></p></article></main>
+<div id="stats"></div><article><div class="bar"><input type="search" id="q" placeholder="Search name, role or email" aria-label="Search employees"><select id="dept" aria-label="Department"></select><select id="filter" aria-label="Status"><option value="">All statuses</option><option>Active</option><option>On leave</option><option>Inactive</option></select><select id="sort" aria-label="Sort employees"><option value="new">Newest first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div>
+<div style="overflow:auto"><table><thead><tr><th>Employee<th>Job title<th>Department<th>Status<th>Actions</thead><tbody></tbody></table></div><footer><p id="count" aria-live="polite"></p><div id="pages"><button id="prev">Previous</button> <button id="next">Next</button></div></footer></article></main>
 <dialog><form id="editor"><h2></h2>
 <label>Full name<input required maxlength="80" name="name"></label>
 <label>Work email<input type="email" required maxlength="150" name="email"></label>

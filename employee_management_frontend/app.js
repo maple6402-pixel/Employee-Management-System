@@ -26,15 +26,53 @@ async function api(path, method='GET', body) {
   return text ? JSON.parse(text) : true;
 }
 
+let page = 0, noticeTimer;
+const pageSize = 8;
+function notify(message) {
+  clearTimeout(noticeTimer);
+  $('#toast').textContent = message;
+  $('#toast').hidden = false;
+  noticeTimer = setTimeout(() => $('#toast').hidden = true, 2600);
+}
+function showPassword(enabled) {
+  $('#password').type = enabled ? 'text' : 'password';
+  $('#show').textContent = enabled ? 'Hide' : 'Show';
+  $('#show').setAttribute('aria-pressed', String(enabled));
+}
+$('#show').onclick = () => showPassword($('#password').type === 'password');
+for (const field of document.querySelectorAll('form input')) {
+  field.oninput = () => field.setCustomValidity('');
+  field.onblur = () => {
+    if (field.id !== 'password') field.value = field.value.trim();
+  };
+}
+function validate(form) {
+  for (const field of form.querySelectorAll('input')) {
+    const text = field.value.trim();
+    let error = '';
+    if (!text) error = 'Please fill in this field.';
+    else if (field.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text))
+      error = 'Enter a complete email address, such as name@example.com.';
+    else if (field.id === 'password' && new TextEncoder().encode(field.value).length > 72)
+      error = 'Use a shorter password (maximum 72 bytes).';
+    field.setCustomValidity(error);
+  }
+  return form.reportValidity();
+}
 $('#toggle').onclick = () => {
   register = !register;
-  $('#title').textContent = register ? 'Create your directory' : 'Manager login';
+  $('#title').textContent = register ? 'Create account' : 'Welcome back';
   $('#enter').textContent = register ? 'Register' : 'Sign in';
-  $('#toggle').textContent = register ? 'Already registered? Sign in' : 'Create a manager account';
+  $('#toggle').textContent = register ? 'Sign in' : 'Create account';
+  $('#subtitle').textContent = register ? 'Set up your own employee directory.' : 'Sign in to manage your employee directory.';
+  $('#prompt').textContent = register ? 'Already registered?' : 'New here?';
+  $('#password').autocomplete = register ? 'new-password' : 'current-password';
+  showPassword(false);
   login.querySelector('output').value = '';
 };
 login.onsubmit = async event => {
   event.preventDefault();
+  if (!validate(login)) return;
   const data = new FormData(login);
   const email = data.get('username').toLowerCase(), password = data.get('password');
   $('#enter').disabled = true;
@@ -42,6 +80,7 @@ login.onsubmit = async event => {
     if (register) await api('/register','POST',{email,password});
     await api('/login','POST',new URLSearchParams({username:email,password}));
     login.reset();
+    showPassword(false);
     await refresh();
   } catch (e) { login.querySelector('output').value = e.message; }
   finally { $('#enter').disabled = false; }
@@ -79,9 +118,21 @@ function render() {
   const visible = people.filter(p => (!$('#dept').value || p.department === $('#dept').value)
     && (!$('#filter').value || p.status === $('#filter').value)
     && [p.name,p.email,p.roleTitle].join(' ').toLowerCase().includes($('#q').value.trim().toLowerCase()));
-  for (const p of visible) {
+  const order = $('#sort').value;
+  if (order !== 'new') visible.sort((a,b) =>
+    a.name.localeCompare(b.name, undefined, {sensitivity:'base'}) * (order === 'az' ? 1 : -1));
+  page = Math.min(page, Math.max(0, Math.ceil(visible.length / pageSize) - 1));
+  const start = page * pageSize;
+  $('#pages').hidden = visible.length <= pageSize;
+  $('#prev').disabled = !page;
+  $('#next').disabled = start + pageSize >= visible.length;
+  for (const p of visible.slice(start, start+pageSize)) {
     const row = body.insertRow(), cell = row.insertCell();
-    cell.textContent = p.name;
+    const avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.setAttribute('aria-hidden','true');
+    avatar.textContent = p.name.split(/\s+/).slice(0,2).map(word => word[0]).join('').toUpperCase();
+    cell.append(avatar,p.name);
     const email = document.createElement('em');
     email.textContent = p.email;
     cell.append(email);
@@ -98,14 +149,14 @@ function render() {
       button.onclick = async () => {
         if (label === 'Edit') return openEditor(p);
         if (confirm('Delete '+p.name+' permanently?')) {
-          try { await api('/employees/'+p.id,'DELETE'); await refresh(); }
+          try { if (await api('/employees/'+p.id,'DELETE')) { await refresh(); notify('Employee deleted'); } }
           catch(e) { alert(e.message); }
         }
       };
       actions.append(button);
     }
   }
-  $('#count').textContent = !people.length ? 'Your directory is empty. Add your first employee above.' : visible.length+' of '+people.length+' employees';
+  $('#count').textContent = !people.length ? 'Your directory is empty. Add your first employee above.' : visible.length > pageSize ? (start+1)+'–'+Math.min(start+pageSize,visible.length)+' of '+visible.length+' matches' : visible.length+' of '+people.length+' employees';
 }
 function openEditor(p) {
   editing = p?.id;
@@ -119,12 +170,24 @@ $('#add').onclick = () => openEditor();
 $('#cancel').onclick = () => dialog.close();
 editor.onsubmit = async event => {
   event.preventDefault();
+  if (!validate(editor)) return;
+  const save = editor.querySelector('.primary');
+  save.disabled = true;
   try {
-    await api(editing ? '/employees/'+editing : '/employees', editing ? 'PUT' : 'POST', Object.fromEntries(new FormData(editor)));
+    const result = await api(editing ? '/employees/'+editing : '/employees', editing ? 'PUT' : 'POST', Object.fromEntries(new FormData(editor)));
+    if (!result) return;
+    page = 0;
+    notify(editing ? 'Employee updated' : 'Employee added');
     dialog.close();
     $('#q').value = $('#dept').value = $('#filter').value = '';
     await refresh();
   } catch(e) { editor.querySelector('output').value = e.message; }
+  finally { save.disabled = false; }
 };
-for (const id of ['#q','#filter','#dept']) $(id).oninput = render;
+$('#prev').onclick = () => { page--; render(); };
+$('#next').onclick = () => { page++; render(); };
+for (const id of ['#q','#filter','#dept','#sort']) $(id).oninput = () => {
+  page = 0;
+  render();
+};
 refresh().catch(e => alert(e.message));
