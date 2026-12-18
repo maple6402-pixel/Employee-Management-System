@@ -1,0 +1,12 @@
+target/
+data/
+*.jar
+*.zip
+*.db
+.env*
+.idea/
+.settings/
+.classpath
+.project
+.vscode/
+*.log

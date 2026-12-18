@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grove · Employee management</title><link rel="stylesheet" href="/style.css">
+<header><strong><i>✳</i> Grove</strong><span id="who"></span><button hidden id="logout">Sign out</button></header>
+<section id="auth" hidden>
+<aside><small>GROVE &nbsp; / &nbsp; PEOPLE OPERATIONS</small><h1>Your team,<br>in one place.</h1>
+<svg viewBox="0 0 400 180" aria-hidden="true"><circle cx="309" cy="62" r="46" fill="#ffbf79"/><path fill="#9ad6ae" d="M0 35Q140 40 215 180H0Z"/><path fill="#439977" d="M400 80Q236 52 75 180H400Z"/><path fill="#23745d" d="M0 103Q165 90 322 180H0Z"/></svg></aside>
+<form id="login"><h2 id="title">Welcome back</h2><label>Work email<input name="username" type="email" maxlength="150" required></label>
+<label>Password<input type="password" name="password" minlength="8" maxlength="72" required placeholder="At least 8 characters"></label>
+<button class="primary" id="enter">Sign in</button><button type="button" id="toggle">Create a manager account</button><output></output></form></section>
+<main hidden><div class="bar"><h2>Employee directory</h2><button class="primary" id="add">＋ Add employee</button></div>
+<div id="stats"></div><article><div class="bar"><input type="search" id="q" placeholder="Search name, role or email" aria-label="Search employees"><select id="dept" aria-label="Department"></select><select id="filter" aria-label="Status"><option value="">All statuses</option><option>Active</option><option>On leave</option><option>Inactive</option></select></div>
+<div style="overflow:auto"><table><thead><tr><th>Employee<th>Job title<th>Department<th>Status<th>Actions</thead><tbody></tbody></table></div><p id="count"></p></article></main>
+<dialog><form id="editor"><h2></h2>
+<label>Full name<input required maxlength="80" name="name"></label>
+<label>Work email<input type="email" required maxlength="150" name="email"></label>
+<label>Job title<input required maxlength="80" name="roleTitle"></label>
+<label>Department<input required maxlength="60" list="departments" name="department"></label><datalist id="departments"></datalist>
+<label>Status<select name="status"><option>Active</option><option>On leave</option><option>Inactive</option></select></label>
+<output></output><div class="bar"><button type="button" id="cancel">Cancel</button><button class="primary">Save employee</button></div></form></dialog>
+<script src="/app.js"></script></html>
