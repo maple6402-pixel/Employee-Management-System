@@ -1,10 +1,10 @@
 # Grove — Employee management
 
-[Download Grove.zip](https://github.com/maple6402-pixel/Employee-Management-System/releases/download/v1.0.0/Grove.zip) · [Runnable JAR](https://github.com/maple6402-pixel/Employee-Management-System/releases/download/v1.0.0/grove.jar)
+[Download complete project](https://github.com/maple6402-pixel/Employee-Management-System/archive/refs/heads/main.zip) · [Runnable JAR](https://github.com/maple6402-pixel/Employee-Management-System/raw/refs/heads/main/grove.jar)
 
 Register or sign in to manage a private employee directory. Add, edit and remove employees, search by name, role or email, and filter by department and status.
 
-Use the release ZIP for the quick start. GitHub’s Code > Download ZIP contains source only. Follow **Build from source** if you cloned the repository.
+Choose **Code > Download ZIP** for the source and runnable JAR together.
 Keep employee_management_app and employee_management_frontend side by side.
 Spring Boot packages the HTML, CSS and JavaScript during the Maven build. No Node installation required.
 

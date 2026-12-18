@@ -1,6 +1,7 @@
 target/
 data/
 *.jar
+!/grove.jar
 *.zip
 *.db
 .env*
