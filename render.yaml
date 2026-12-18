@@ -1,0 +1,33 @@
+databases:
+  - name: employee-db-6402
+    plan: free
+    region: singapore
+    ipAllowList: []
+services:
+  - type: web
+    name: employee-management-6402
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: employee-db-6402
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: employee-db-6402
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: employee-db-6402
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: employee-db-6402
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: employee-db-6402
+          property: password

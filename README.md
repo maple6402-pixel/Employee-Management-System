@@ -46,3 +46,11 @@ In PowerShell from the extracted root, with the H2 app stopped, run
 Hibernate creates or updates tables at startup. H2 and MySQL hold separate records.
 Register again on the new database. Use a fresh database for development.
 Local demo only. Registration is open, and the server listens on loopback.
+
+## Deploy Spring Boot on Render
+
+[Open the Render Blueprint](https://dashboard.render.com/blueprint/new?repo=https://github.com/maple6402-pixel/Employee-Management-System)
+
+Select the main branch and review both free resources before deploying. The Dockerfile builds the Java API and frontend together. The render profile listens on the assigned PORT and uses the database settings supplied by render.yaml. The health check uses the login page at /.
+
+The free web service can sleep when idle. Render free PostgreSQL expires after 30 days. Export any needed demo data before expiration. This starts an empty PostgreSQL database separate from local H2, MySQL and the previous hosted demo. Register a new test account and use fictional records only.

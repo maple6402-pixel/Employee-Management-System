@@ -1,0 +1,5 @@
+.git
+*.jar
+**/target
+**/data
+**/.env*
