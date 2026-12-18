@@ -1,7 +1,7 @@
 target/
 data/
 *.jar
-!/grove.jar
+!/employee-management-system.jar
 *.zip
 *.db
 .env*

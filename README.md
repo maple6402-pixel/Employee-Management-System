@@ -1,6 +1,6 @@
-# Grove — Employee management
+# Employee Management System
 
-[Download complete project](https://github.com/maple6402-pixel/Employee-Management-System/archive/refs/heads/main.zip) · [Runnable JAR](https://github.com/maple6402-pixel/Employee-Management-System/raw/refs/heads/main/grove.jar)
+[Download complete project](https://github.com/maple6402-pixel/Employee-Management-System/archive/refs/heads/main.zip) · [Runnable JAR](https://github.com/maple6402-pixel/Employee-Management-System/raw/refs/heads/main/employee-management-system.jar)
 
 Register or sign in to manage a private employee directory. Add, edit and remove employees, search by name, role or email, and filter by department and status.
 
@@ -12,7 +12,7 @@ Spring Boot packages the HTML, CSS and JavaScript during the Maven build. No Nod
 Install JDK 17 or 21. Extract the entire archive. Open PowerShell in the extracted directory.
 
     java -version
-    java -jar grove.jar
+    java -jar employee-management-system.jar
 
 Open http://localhost:8080 and choose Create a manager account. Each account manages its own directory.
 Use an email and a password of at least 8 characters (maximum 72 UTF-8 bytes).
@@ -41,7 +41,7 @@ In PowerShell from the extracted root, with the H2 app stopped, run
 
     $env:DB_USER = Read-Host "MySQL username"
     $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("",(Read-Host "MySQL password" -AsSecureString)).Password
-    java -jar grove.jar --spring.profiles.active=mysql
+    java -jar employee-management-system.jar --spring.profiles.active=mysql
 
 Hibernate creates or updates tables at startup. H2 and MySQL hold separate records.
 Register again on the new database. Use a fresh database for development.

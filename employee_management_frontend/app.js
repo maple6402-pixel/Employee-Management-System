@@ -28,7 +28,7 @@ async function api(path, method='GET', body) {
 
 $('#toggle').onclick = () => {
   register = !register;
-  $('#title').textContent = register ? 'Create your directory' : 'Welcome back';
+  $('#title').textContent = register ? 'Create your directory' : 'Manager login';
   $('#enter').textContent = register ? 'Register' : 'Sign in';
   $('#toggle').textContent = register ? 'Already registered? Sign in' : 'Create a manager account';
   login.querySelector('output').value = '';
